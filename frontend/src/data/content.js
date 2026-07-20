@@ -6,13 +6,13 @@ import {
 } from "lucide-react";
 
 export const CONTACT = {
-  phone: "+91 98765 43210",
-  phoneRaw: "919876543210",
-  email: "info@divyanshailabs.com",
-  address: "Divyansh AI Labs, Tech Park, Sector 62, Noida, Uttar Pradesh 201301, India",
-  whatsapp: "919876543210",
+  phone: "+91 7387385073",
+  phoneRaw: "917387385073",
+  email: "contact@divyanshailabc.com",
+  address: "7/1, Sector No 29, Shreyash Chaitanya Park, Dharmaraj Chowk, Ravet, Pune, Maharashtra 411033",
+  whatsapp: "917387385073",
   mapEmbed:
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.0!2d77.36!3d28.62!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zTm9pZGE!5e0!3m2!1sen!2sin!4v1700000000000",
+    "https://maps.google.com/maps?q=Ravet%2C%20Pune%2C%20Maharashtra%20411033&t=&z=14&ie=UTF8&iwloc=&output=embed",
 };
 
 export const NAV_LINKS = [
@@ -59,6 +59,7 @@ export const COURSES = [
     highlight: true,
     category: "Enterprise",
     icon: Database,
+    img: "https://images.unsplash.com/photo-1614741118887-7a4ee193a5fa?w=800&q=80",
     short: "Master SAP ERP with industry-oriented training designed for freshers and professionals.",
     modules: ["SAP FICO", "SAP MM", "SAP SD", "SAP ABAP", "SAP HANA", "SAP SuccessFactors"],
     features: ["Live Projects", "Placement Assistance", "Certification", "Expert Trainers", "Interview Preparation", "Flexible Timings"],
@@ -69,6 +70,7 @@ export const COURSES = [
     duration: "6 Months",
     category: "AI & Data",
     icon: BrainCircuit,
+    img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
     short: "Master statistics, ML and AI to solve real business problems with data.",
     modules: ["Python", "Statistics", "Machine Learning", "Deep Learning", "Data Visualization"],
     features: ["Live Projects", "Placement Assistance", "Certification", "Expert Trainers"],
@@ -79,6 +81,7 @@ export const COURSES = [
     duration: "5 Months",
     category: "AI & Data",
     icon: Bot,
+    img: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80",
     short: "Build, train and deploy intelligent machine learning systems end to end.",
     modules: ["Supervised Learning", "Neural Networks", "MLOps", "Model Deployment"],
     features: ["Live Projects", "Certification", "Expert Trainers", "Interview Preparation"],
@@ -89,6 +92,7 @@ export const COURSES = [
     duration: "6 Months",
     category: "Development",
     icon: Code2,
+    img: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80",
     short: "Become a job-ready full stack developer building modern web applications.",
     modules: ["HTML/CSS", "JavaScript", "React", "Node.js", "MongoDB"],
     features: ["Live Projects", "Placement Assistance", "Certification", "Flexible Timings"],
@@ -99,6 +103,7 @@ export const COURSES = [
     duration: "4 Months",
     category: "Cloud & DevOps",
     icon: Cloud,
+    img: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=800&q=80",
     short: "Design, deploy and manage scalable applications on the cloud.",
     modules: ["AWS", "Azure", "Networking", "Serverless"],
     features: ["Live Projects", "Certification", "Expert Trainers"],
@@ -109,6 +114,7 @@ export const COURSES = [
     duration: "4 Months",
     category: "Cloud & DevOps",
     icon: Cog,
+    img: "https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?w=800&q=80",
     short: "Automate delivery pipelines and bridge development with operations.",
     modules: ["Docker", "Kubernetes", "Jenkins", "CI/CD"],
     features: ["Live Projects", "Certification", "Interview Preparation"],
@@ -119,6 +125,7 @@ export const COURSES = [
     duration: "4 Months",
     category: "AI & Data",
     icon: Sparkles,
+    img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=800&q=80",
     short: "Build applications powered by large language models and generative AI.",
     modules: ["LLMs", "Prompt Engineering", "RAG", "Fine-tuning"],
     features: ["Live Projects", "Certification", "Expert Trainers", "Flexible Timings"],
@@ -129,6 +136,7 @@ export const COURSES = [
     duration: "3 Months",
     category: "Development",
     icon: Terminal,
+    img: "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=800&q=80",
     short: "Start your tech journey with the most in-demand programming language.",
     modules: ["Core Python", "OOP", "Data Structures", "Automation"],
     features: ["Live Projects", "Certification", "Flexible Timings"],
@@ -139,6 +147,7 @@ export const COURSES = [
     duration: "5 Months",
     category: "Security",
     icon: ShieldCheck,
+    img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80",
     short: "Protect systems and networks against modern security threats.",
     modules: ["Ethical Hacking", "Network Security", "Cryptography", "SOC"],
     features: ["Live Projects", "Certification", "Expert Trainers", "Placement Assistance"],
@@ -165,21 +174,21 @@ export const TESTIMONIALS = [
   {
     name: "Arjun Mehta",
     role: "Data Scientist · Placed at TCS",
-    img: "https://images.unsplash.com/photo-1560250097-0b93528c311a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdHxlbnwwfHx8fDE3ODQ1MzQ1NTd8MA&ixlib=rb-4.1.0&q=85",
+    img: "https://images.pexels.com/photos/7580940/pexels-photo-7580940.jpeg?auto=compress&cs=tinysrgb&w=400",
     quote:
       "The Data Science & AI program transformed my career. The live projects and mentorship prepared me for real interviews, and I landed my dream role within two months of finishing.",
   },
   {
     name: "Priya Nair",
     role: "ML Engineer · Placed at Infosys",
-    img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdHxlbnwwfHx8fDE3ODQ1MzQ1NTd8MA&ixlib=rb-4.1.0&q=85",
+    img: "https://images.pexels.com/photos/7580837/pexels-photo-7580837.jpeg?auto=compress&cs=tinysrgb&w=400",
     quote:
       "Trainers here are genuine industry experts. The AI-focused curriculum is exactly what companies look for. The placement team supported me at every single step.",
   },
   {
     name: "Rohit Sharma",
     role: "Cloud Engineer · Placed at Wipro",
-    img: "https://images.unsplash.com/photo-1580518324671-c2f0833a3af3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHw1fHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdHxlbnwwfHx8fDE3ODQ1MzQ1NTd8MA&ixlib=rb-4.1.0&q=85",
+    img: "https://images.pexels.com/photos/7580937/pexels-photo-7580937.jpeg?auto=compress&cs=tinysrgb&w=400",
     quote:
       "Coming from a non-IT background, I was nervous. Divyansh AI Labs made cloud computing approachable with hands-on labs. Their mock interviews gave me real confidence.",
   },
@@ -204,11 +213,11 @@ export const IMAGES = {
   office:
     "https://images.pexels.com/photos/12899168/pexels-photo-12899168.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
   students:
-    "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3MHwwfDF8c2VhcmNofDF8fHN0dWRlbnRzJTIwbGVhcm5pbmd8ZW58MHx8fHwxNzg0NTM0NTQwfDA&ixlib=rb-4.1.0&q=85",
+    "https://images.pexels.com/photos/15598638/pexels-photo-15598638.jpeg?auto=compress&cs=tinysrgb&w=940",
   internship:
-    "https://images.unsplash.com/photo-1522071820081-009f0129c71c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3MHwwfDF8c2VhcmNofDF8fHRlYW0lMjBjb2xsYWJvcmF0aW9ufGVufDB8fHx8MTc4NDUzNDU0NXww&ixlib=rb-4.1.0&q=85",
+    "https://images.pexels.com/photos/32275471/pexels-photo-32275471.jpeg?auto=compress&cs=tinysrgb&w=940",
   logo:
-    "https://customer-assets-cm19k8pv.emergentagent.net/job_labs-sap-training/artifacts/i6zvbfbq_Divyansh-logo-new.png",
+    "https://customer-assets-cm19k8pv.emergentagent.net/job_labs-sap-training/artifacts/nq659mqm_divyansh-ailabs-logo-trans.png",
 };
 
 export const LOGO_URL = IMAGES.logo;

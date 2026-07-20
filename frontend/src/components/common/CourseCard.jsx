@@ -18,21 +18,28 @@ export const CourseCard = ({ course, onEnroll }) => {
       }`}
     >
       {course.highlight && (
-        <div className="absolute -right-10 top-6 rotate-45 bg-black text-gold text-xs font-bold px-12 py-1 tracking-wider">
+        <div className="absolute z-20 -right-10 top-6 rotate-45 bg-black text-gold text-xs font-bold px-12 py-1 tracking-wider">
           NEW
         </div>
       )}
 
-      <div className="flex items-center justify-between mb-6">
-        <div className={`h-14 w-14 rounded-2xl flex items-center justify-center ${course.highlight ? "bg-black/10" : "bg-gold/10"}`}>
-          <Icon size={26} strokeWidth={1.5} className={course.highlight ? "text-black" : "text-gold"} />
-        </div>
-        <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${course.highlight ? "text-black/70" : "text-white/50"}`}>
-          <Clock size={14} /> {course.duration}
+      <div className="relative -mx-7 -mt-7 mb-8 h-44 overflow-hidden">
+        <img
+          src={course.img}
+          alt={course.title}
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+        />
+        <div className={`absolute inset-0 ${course.highlight ? "bg-gradient-to-t from-[#fdd707] via-[#fdd707]/30 to-transparent" : "bg-gradient-to-t from-[#001529] via-[#001529]/50 to-transparent"}`} />
+        <span className={`absolute top-4 ${course.highlight ? "left-4" : "right-4"} inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium backdrop-blur-md ${course.highlight ? "bg-black/80 text-gold" : "bg-black/50 text-white"}`}>
+          <Clock size={13} /> {course.duration}
         </span>
+        <div className={`absolute -bottom-6 left-7 h-14 w-14 rounded-2xl flex items-center justify-center border ${course.highlight ? "bg-black border-black" : "bg-navy-deep border-white/10"}`}>
+          <Icon size={26} strokeWidth={1.5} className="text-gold" />
+        </div>
       </div>
 
-      <h3 className={`text-2xl font-bold ${course.highlight ? "text-black" : "text-white"}`}>{course.title}</h3>
+      <h3 className={`mt-1 text-2xl font-bold ${course.highlight ? "text-black" : "text-white"}`}>{course.title}</h3>
       <p className={`mt-3 text-sm leading-relaxed ${course.highlight ? "text-black/70" : "text-white/60"}`}>{course.short}</p>
 
       <div className="mt-5 flex flex-wrap gap-2">
