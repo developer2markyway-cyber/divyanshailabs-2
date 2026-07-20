@@ -22,6 +22,7 @@ export const FAQ = () => {
                 <button
                   onClick={() => setOpen(active ? -1 : i)}
                   data-testid={`faq-toggle-${i}`}
+                  aria-expanded={active}
                   className="w-full flex items-center justify-between gap-4 p-6 text-left"
                 >
                   <span className={`font-semibold text-lg ${active ? "text-gold" : "text-white"}`}>{f.q}</span>
