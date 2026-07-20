@@ -1,12 +1,14 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from pydantic import BaseModel, Field, EmailStr, ConfigDict
+from typing import List, Optional, Annotated
+from bson import ObjectId
+from pydantic import BeforeValidator
 import uuid
 from datetime import datetime, timezone
 
@@ -20,51 +22,100 @@ client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
 # Create the main app without a prefix
-app = FastAPI()
+app = FastAPI(title="Divyansh AI Labs API")
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
 
-# Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
-    
+# ----------------------------- Models -----------------------------
+PyObjectId = Annotated[str, BeforeValidator(str)]
+
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+class ContactCreate(BaseModel):
+    name: str = Field(..., min_length=2, max_length=120)
+    email: EmailStr
+    phone: Optional[str] = Field(None, max_length=30)
+    course: Optional[str] = Field(None, max_length=120)
+    message: str = Field(..., min_length=5, max_length=2000)
+
+
+class Contact(ContactCreate):
+    model_config = ConfigDict(extra="ignore")
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    created_at: str = Field(default_factory=now_iso)
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
 
-# Add your routes to the router instead of directly to app
+class NewsletterCreate(BaseModel):
+    email: EmailStr
+
+
+class Newsletter(NewsletterCreate):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    created_at: str = Field(default_factory=now_iso)
+
+
+class EnquiryCreate(BaseModel):
+    name: str = Field(..., min_length=2, max_length=120)
+    email: EmailStr
+    phone: Optional[str] = Field(None, max_length=30)
+    course: str = Field(..., max_length=120)
+
+
+class Enquiry(EnquiryCreate):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    created_at: str = Field(default_factory=now_iso)
+
+
+# ----------------------------- Routes -----------------------------
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "Divyansh AI Labs API is running"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
-    
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
-    
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
-    
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
-    
-    return status_checks
+@api_router.post("/contact", response_model=Contact)
+async def create_contact(payload: ContactCreate):
+    obj = Contact(**payload.model_dump())
+    await db.contacts.insert_one(obj.model_dump())
+    logging.info(f"New contact submission from {obj.email}")
+    return obj
+
+
+@api_router.get("/contact", response_model=List[Contact])
+async def list_contacts():
+    docs = await db.contacts.find({}, {"_id": 0}).sort("created_at", -1).to_list(500)
+    return [Contact(**d) for d in docs]
+
+
+@api_router.post("/newsletter", response_model=Newsletter)
+async def subscribe_newsletter(payload: NewsletterCreate):
+    existing = await db.newsletter.find_one({"email": payload.email}, {"_id": 0})
+    if existing:
+        return Newsletter(**existing)
+    obj = Newsletter(**payload.model_dump())
+    await db.newsletter.insert_one(obj.model_dump())
+    return obj
+
+
+@api_router.post("/enquiry", response_model=Enquiry)
+async def create_enquiry(payload: EnquiryCreate):
+    obj = Enquiry(**payload.model_dump())
+    await db.enquiries.insert_one(obj.model_dump())
+    logging.info(f"New enquiry for {obj.course} from {obj.email}")
+    return obj
+
+
+@api_router.get("/enquiry", response_model=List[Enquiry])
+async def list_enquiries():
+    docs = await db.enquiries.find({}, {"_id": 0}).sort("created_at", -1).to_list(500)
+    return [Enquiry(**d) for d in docs]
+
 
 # Include the router in the main app
 app.include_router(api_router)
@@ -83,6 +134,7 @@ logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
+
 
 @app.on_event("shutdown")
 async def shutdown_db_client():

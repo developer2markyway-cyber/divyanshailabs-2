@@ -7,6 +7,14 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Poppins', 'sans-serif'],
+        serif: ['"Cormorant Garamond"', 'serif'],
+      },
+      colors: {
+        navy: { DEFAULT: '#003c72', dark: '#002140', deep: '#001529' },
+        gold: '#fdd707',
+      },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
