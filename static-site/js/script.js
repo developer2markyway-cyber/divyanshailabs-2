@@ -25,10 +25,28 @@ document.addEventListener("DOMContentLoaded", function () {
   initForms();
   setYear();
 
-  if (window.AOS) {
-    AOS.init({ duration: 800, once: true, offset: 80, easing: "ease-out-cubic" });
-  }
+  initReveal();
 });
+
+/* ---------- Scroll reveal (fail-safe: content stays visible if JS/IO unavailable) ---------- */
+function initReveal() {
+  const els = document.querySelectorAll("[data-aos]");
+  if (!("IntersectionObserver" in window) || !els.length) return;
+  els.forEach((el) => el.classList.add("reveal"));
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const delay = parseInt(e.target.getAttribute("data-aos-delay") || "0", 10);
+        e.target.style.transitionDelay = delay + "ms";
+        e.target.classList.add("reveal-in");
+        io.unobserve(e.target);
+      });
+    },
+    { threshold: 0.05, rootMargin: "0px 0px -40px 0px" }
+  );
+  els.forEach((el) => io.observe(el));
+}
 
 /* ---------- Header ---------- */
 function injectHeader() {

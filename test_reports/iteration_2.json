@@ -1,0 +1,42 @@
+{
+  "summary": "Frontend-only testing of the STATIC site at /site/. The PRIMARY reported bug (Home + Courses appearing blank below navbar) is FIXED - both pages now render full content with hero heading and 24 course cards visible. However, discovered a critical regression: a JS ReferenceError 'FAQS is not defined' fires on every page from renderFaqs() in js/script.js, which breaks all subsequent init calls (renderContactInfo, initForms, initReveal). This causes several downstream feature failures on the Contact page (no Google Map iframe, no inline form validation errors, no success toast).",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "js/script.js renderFaqs()", "issue": "ReferenceError: FAQS is not defined - the FAQS array is used at line 308 in renderFaqs() but never declared in js/data.js. Fires as PAGEERROR on all pages tested (index, products, testimonials, contact). Since this handler runs inside the single DOMContentLoaded callback (line 20) BEFORE renderGallery, renderTestimonialsGrid, renderContactInfo, initForms, initReveal - it aborts everything that comes after IF the current page contains a #faq-list element.", "selector": "N/A (runtime error)", "priority": "HIGH"},
+      {"component": "ContactPage - Google Map", "issue": "No Google Map iframe rendered on /site/contact.html. iframeCount=0 in DOM. renderContactInfo() (which builds the map iframe from CONTACT.mapEmbed at line 438) never runs because the DOMContentLoaded handler throws on renderFaqs() before reaching it.", "selector": "iframe (missing)", "priority": "HIGH"},
+      {"component": "ContactPage - Contact Info Cards", "issue": "Contact info shows address/phone/email in footer, but the dedicated contact info cards section (address/phone/email/hours) is missing on contact.html. 'Hours' text not detected on page. Root cause: renderContactInfo() never runs due to FAQS error.", "selector": "contact info cards container", "priority": "HIGH"},
+      {"component": "ContactForm - Validation", "issue": "Empty submit of #contact-form does NOT show inline errors. The .error <span> siblings exist but stay empty (text=''). Root cause: initForms() (line 25) never runs because DOMContentLoaded handler aborts at renderFaqs().", "selector": "#contact-form .error", "priority": "HIGH"},
+      {"component": "ContactForm - Success Toast", "issue": "Submitting the form with valid Name/Email/Message shows NO success toast. #toast element is never created in DOM. Root cause: initForms() never attached submit handler due to FAQS error.", "selector": "#toast (missing)", "priority": "HIGH"},
+      {"component": "Testimonials Slider", "issue": "Slider renders (first testimonial 'Priya Nair' visible in initial screenshot) and prev/next buttons exist (#t-prev, #t-next), but automated click detection couldn't confirm slide changes with generic selectors. Slider may still function (slider.js runs independently), but could not be verified programmatically. Manual visual inspection recommended.", "selector": "#t-next, #t-slider", "priority": "MEDIUM"},
+      {"component": "Scroll Reveal", "issue": "initReveal() never runs on pages that trigger the FAQS error, so no .reveal classes are added. Content remains visible thanks to the fail-safe (opacity defaults to 1 without .reveal), so this is not user-visible - but reveal animations do not play on affected pages.", "selector": "[data-aos]", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Contact form submit", "issue": "Form appears to submit (fields clear) but neither validation errors nor success toast appears - user gets no feedback whatsoever. Broken end-to-end due to initForms() not being called.", "affected_selectors": ["#contact-form", "#toast", "#contact-form .error"]}
+    ],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/test_reports/iteration_2.json"],
+  "action_items": [
+    "URGENT: In /app/frontend/public/site/js/data.js add the missing `const FAQS = [ ... ]` array (or in js/script.js guard renderFaqs with `if (typeof FAQS === 'undefined') return;`). This single fix will restore renderContactInfo, initForms and initReveal because the DOMContentLoaded handler will no longer abort.",
+    "Verify contact.html includes a container (#contact-info or similar) where renderContactInfo() can inject the map iframe + info cards (address/phone/email/hours). Line 438 in script.js expects to render into a container.",
+    "After the FAQS fix, re-verify: (a) Google Map iframe appears on /site/contact.html, (b) empty form submit populates the .error spans, (c) valid submit shows a #toast success message, (d) testimonials slider prev/next click actually changes slide.",
+    "Consider defensively wrapping the DOMContentLoaded init block in try/catch around each renderer so a single missing data reference doesn't cascade and break unrelated features."
+  ],
+  "critical_code_review_comments": [
+    "Single point of failure in DOMContentLoaded (script.js:13-29) - one throwing renderer kills all subsequent init. Wrap each in try/catch.",
+    "renderFaqs references FAQS but data.js only defines COURSES, GALLERY, TESTIMONIALS, NAV_LINKS, CONTACT, TRUSTED. Either remove renderFaqs() from the init sequence or add FAQS to data.js.",
+    "Contact form inputs (#c-name, #c-email, #c-message, #c-phone) lack `name` attributes and there is no `data-testid` on any interactive element - reduces testability and accessibility (labels via placeholder only).",
+    "Fail-safe on scroll reveal (script.js:31 comment) works but only because .reveal is not added when init aborts - the intent should be documented."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (not tested per request)", "frontend": "70%"},
+  "seed_data_creation": "None - static site, no backend, no seeding required.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Primary blank-page bug is confirmed FIXED. Home hero visible, Courses grid shows all 24 cards (SAP first with NEW ribbon), search filters correctly, gallery shows 9 tiles, testimonials grid shows 6 cards, nav has no 'Services' link, floating WhatsApp+Call+scroll-top buttons appear, footer visible after scroll. Newly discovered blocker: `FAQS is not defined` PAGEERROR from js/script.js line 308 cascades and disables renderContactInfo/initForms/initReveal - fix by declaring FAQS in js/data.js or removing renderFaqs(). Re-verify Contact page map iframe, contact form empty-submit inline validation, and success toast after the fix.",
+  "rca_of_the_issue": "ROOT CAUSE: /app/frontend/public/site/js/script.js registers a single DOMContentLoaded listener (lines 13-29) that sequentially calls renderStats, renderCourses, renderServices, renderPlacement, renderTrusted, renderFaqs, renderGallery, renderTestimonialsGrid, renderContactInfo, populateCourseSelect, initForms, setYear, initReveal. renderFaqs() at line 305 references a `FAQS` global that is NEVER declared in js/data.js (data.js only exposes COURSES, GALLERY, TESTIMONIALS, NAV_LINKS, CONTACT, TRUSTED). On any page containing a `#faq-list` element, renderFaqs throws `ReferenceError: FAQS is not defined`, which propagates out of the DOMContentLoaded callback and prevents all downstream initializers from running. This is why the Contact page has no map iframe, no working form validation, and no success toast - even though the JS files are otherwise intact. REPRODUCTION: navigate to /site/index.html, open DevTools console, observe 'Uncaught ReferenceError: FAQS is not defined'. MITIGATION: (1) declare `const FAQS = [];` in js/data.js, OR (2) in script.js renderFaqs add `if (typeof FAQS === 'undefined') return;` before the .map call, OR (3) wrap each renderer call in try/catch inside the DOMContentLoaded block."
+}
