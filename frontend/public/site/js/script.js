@@ -5,27 +5,14 @@
    ============================================================ */
 
 document.addEventListener("DOMContentLoaded", function () {
-  injectHeader();
-  injectFooter();
-  injectFloating();
-  initNav();
-  initScrollTop();
-  renderWhyChoose();
-  renderManifesto();
-  renderStats();
-  renderCourses();
-  renderServices();
-  renderPlacement();
-  renderTrusted();
-  renderFaqs();
-  renderGallery();
-  renderTestimonialsGrid();
-  renderContactInfo();
-  populateCourseSelect();
-  initForms();
-  setYear();
-
-  initReveal();
+  [
+    injectHeader, injectFooter, injectFloating, initNav, initScrollTop,
+    renderWhyChoose, renderManifesto, renderStats, renderCourses, renderServices,
+    renderPlacement, renderTrusted, renderFaqs, renderGallery, renderTestimonialsGrid,
+    renderContactInfo, populateCourseSelect, initForms, setYear, initReveal,
+  ].forEach(function (fn) {
+    try { fn(); } catch (err) { console.error(fn.name + " failed:", err); }
+  });
 });
 
 /* ---------- Scroll reveal (fail-safe: content stays visible if JS/IO unavailable) ---------- */
@@ -304,7 +291,7 @@ function renderTrusted() {
 
 function renderFaqs() {
   const el = document.getElementById("faq-list");
-  if (!el) return;
+  if (!el || typeof FAQS === "undefined") return;
   el.innerHTML = FAQS.map(
     (f, i) => `
     <div class="faq-item ${i === 0 ? "open" : ""}" data-aos="fade-up">

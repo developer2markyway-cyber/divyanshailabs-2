@@ -170,6 +170,15 @@ const TESTIMONIALS = [
 
 const TRUSTED = ["TCS", "Infosys", "Wipro", "Accenture", "Microsoft", "Amazon", "Cognizant", "Capgemini"];
 
+const FAQS = [
+  { q: "Do I need a technical background to enroll?", a: "No. Many of our students come from non-IT backgrounds. Our foundation modules and mentorship ensure everyone can build a strong base before advancing." },
+  { q: "Are the courses online or offline?", a: "Both. We offer flexible weekend, weekday, online and offline batches so you can learn in the format that suits your schedule." },
+  { q: "Is placement assistance really guaranteed?", a: "We provide dedicated placement assistance including resume building, mock interviews and company referrals across 150+ hiring partners. Outcomes depend on your performance and commitment." },
+  { q: "Will I work on real projects?", a: "Yes. Every program is built around live, industry-grade projects so you graduate with a portfolio, not just a certificate." },
+  { q: "Do you provide a certification?", a: "Yes, you receive an industry-recognised certification on successful completion of your program." },
+  { q: "What is the SAP Training course about?", a: "Our SAP Training covers FICO, MM, SD, ABAP, HANA and SuccessFactors with live projects, certification and interview preparation for freshers and professionals." },
+];
+
 const GALLERY = [
   { img: "https://images.pexels.com/photos/12899168/pexels-photo-12899168.jpeg?auto=compress&cs=tinysrgb&w=800", title: "Live Coding Sessions", span: "wide" },
   { img: "https://images.pexels.com/photos/15598638/pexels-photo-15598638.jpeg?auto=compress&cs=tinysrgb&w=800", title: "Peer Collaboration" },
