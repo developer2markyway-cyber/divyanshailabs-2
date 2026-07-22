@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#003c72" />
+  <title>Courses | Divyansh AI Labs</title>
+  <meta name="description" content="Explore 23+ career-focused courses in AI, Data Science, Full Stack, Cloud, DevOps, SAP, Cyber Security and more — with live projects, certification and placement support." />
+  <link rel="canonical" href="https://divyanshailabs.com/courses" />
+  <link rel="icon" href="https://customer-assets-cm19k8pv.emergentagent.net/job_labs-sap-training/artifacts/nq659mqm_divyansh-ailabs-logo-trans.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,600&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="page-hero">
+    <div class="hero-bg"><img src="https://images.unsplash.com/photo-1614741118887-7a4ee193a5fa?w=1200&q=80" alt="Courses" /></div>
+    <div class="container">
+      <span class="eyebrow">Products / Courses</span>
+      <h1>Explore 23+ career-focused courses</h1>
+      <p class="subtext">From AI &amp; Data Science to our all-new SAP Training track — every course is built around live projects, certification and dedicated placement support.</p>
+    </div>
+  </section>
+
+  <section class="section section-deep">
+    <div class="container">
+      <div class="courses-head">
+        <div data-aos="fade-up"><span class="eyebrow">All Programs</span><h2 class="heading">Find your track</h2></div>
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="course-search" placeholder="Search courses, e.g. SAP, Cloud, Java..." aria-label="Search courses" />
+        </div>
+      </div>
+      <div class="grid grid-3 mt-16" id="courses-grid"></div>
+      <p class="no-courses" id="no-courses">No courses match your search.</p>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container">
+      <div class="center" data-aos="fade-up"><span class="eyebrow">FAQ</span><h2 class="heading">Questions, answered</h2></div>
+      <div class="faq-list mt-16" id="faq-list"></div>
+    </div>
+  </section>
+
+  <section class="section section-deep">
+    <div class="container">
+      <div data-aos="fade-up"><span class="eyebrow">Get in Touch</span><h2 class="heading">Ready to enroll?</h2><p class="subtext">Send us a message and our team will help you choose the right program.</p></div>
+      <div class="contact-wrap mt-16">
+        <form class="glass contact-form" id="contact-form" novalidate data-aos="fade-up">
+          <div class="form-row">
+            <div class="field"><input type="text" id="c-name" placeholder="Full name" /><span class="error"></span></div>
+            <div class="field"><input type="email" id="c-email" placeholder="Email address" /><span class="error"></span></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><input type="tel" id="c-phone" placeholder="Phone (optional)" /><span class="error"></span></div>
+            <div class="field"><select id="c-course"><option value="">Interested in... (optional)</option></select></div>
+          </div>
+          <div class="field"><textarea id="c-message" rows="5" placeholder="Tell us how we can help..."></textarea><span class="error"></span></div>
+          <button type="submit" class="btn btn-gold" style="justify-content:center">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+        <div class="contact-info" data-map="false" id="contact-info"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
